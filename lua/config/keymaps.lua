@@ -11,7 +11,7 @@ map("n", "<leader>h", ":nohlsearch<CR>", opts)
 map("i", "jj", "<Esc>", opts)
 
 -- Delete without yanking
-map({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
+map({ "n", "v" }, "<leader>dd", [["_d]], { desc = "Delete without yanking" })
 
 -- Visual: move text up and down
 map("v", "<A-DOWN>", ":m .+1<CR>==", opts)
@@ -56,7 +56,7 @@ map("n", "<leader>/", function()
   require("mini.comment").toggle_lines()
 end, { desc = "Toggle comment" })
 map("x", "<leader>/", function()
-  require("mini.comment").toggle_lines(vim.fn.getpos("'<"), vim.fn.getpos("'>"))
+  require("mini.comment").toggle_lines(vim.fn.getpos "'<", vim.fn.getpos "'>")
 end, { desc = "Toggle comment (visual)" })
 
 -- Replace word under cursor (globally, interactive)

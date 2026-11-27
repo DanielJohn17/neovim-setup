@@ -2,6 +2,9 @@ return {
   spec = {
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
 
+    -- core debugging framework
+    { import = "lazyvim.plugins.extras.dap.core" }, -- Enable the core debugging framework
+
     -- Language extras (templ/lua/bash/htmx are handled explicitly in lua/plugins/lsp.lua)
     { import = "lazyvim.plugins.extras.lang.go" },
     { import = "lazyvim.plugins.extras.lang.typescript" },
