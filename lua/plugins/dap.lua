@@ -26,6 +26,7 @@ return {
     opts = {
       spec = {
         { mode = { "n", "x" }, { "<leader>h", group = "debug" } },
+        { mode = { "n", "x" }, { "<leader>hp", group = "profiler" } },
       },
     },
   },

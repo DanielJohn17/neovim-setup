@@ -13,6 +13,16 @@ map("i", "jj", "<Esc>", opts)
 -- Delete without yanking
 map({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
 
+-- Profiler (LazyVim puts this on <leader>dp*, which now clashes with <leader>d)
+for _, lhs in ipairs({ "<leader>dpp", "<leader>dph", "<leader>dps" }) do
+  pcall(vim.keymap.del, "n", lhs)
+end
+Snacks.toggle.profiler():map("<leader>hpp")
+Snacks.toggle.profiler_highlights():map("<leader>hph")
+map("n", "<leader>hps", function()
+  Snacks.profiler.scratch()
+end, { desc = "Profiler Scratch Buffer" })
+
 -- Visual: move text up and down
 map("v", "<A-DOWN>", ":m .+1<CR>==", opts)
 map("v", "<A-UP>", ":m .-2<CR>==", opts)
